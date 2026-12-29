@@ -9,13 +9,11 @@ function hidden_clear()
 	clearInterval(my_interval);
 	delete_grid();
 
-	if (window.innerWidth > menu_width + 50)
-	{
-		init_css_properties_before();
-		generate_grid();
-		init_css_properties_after();
-		visualizer_event_listeners();
-	}
+	generating = clicking = moving_start = moving_target = false;
+	init_css_properties_before();
+	generate_grid();
+	init_css_properties_after();
+	visualizer_event_listeners();
 }
 
 function clear()

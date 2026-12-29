@@ -2,29 +2,15 @@
 
 function set_grid_properties()
 {
-	let ratio = (window.innerWidth - menu_width) / window.innerHeight;
-
-	if (ratio > 1)
-	{
-		grid_size_x = initial_max_grid_size;
-		grid_size_y = Math.floor(initial_max_grid_size / ratio);
-
-		if (grid_size_y % 2 == 0)
-			grid_size_y += 1;
-
-		cell_size = Math.floor((window.innerWidth - menu_width) / initial_max_grid_size);
-	}
-
-	else
-	{
-		grid_size_x = Math.floor(initial_max_grid_size * ratio);
-		grid_size_y = initial_max_grid_size;
-
-		if (grid_size_x % 2 == 0)
-			grid_size_x += 1;
-
-		cell_size = Math.floor(window.innerHeight / initial_max_grid_size);
-	}
+	const board = document.querySelector("#visualizer");
+    const width = board.clientWidth;
+    const height = board.clientHeight;
+    const limit = document.body.classList.contains("compact") ? 31 : initial_max_grid_size;
+    cell_size = Math.max(1, Math.min(Math.floor(Math.min(width, height) / 9),
+                                     Math.ceil(Math.max(width, height) / limit)));
+    const odd = pixels => Math.max(9, Math.min(limit, Math.floor((pixels / cell_size - 1) / 2) * 2 + 1));
+    grid_size_x = odd(width);
+    grid_size_y = odd(height);
 }
 
 function generate_grid()
@@ -213,38 +199,28 @@ function click_event(event)
 
 function visualizer_event_listeners()
 {
-	document.querySelector("#my_table").addEventListener('mousedown', event =>
-	{
-		event.preventDefault();
-		clicking = true;
-
-		if (event.target.classList.contains("start"))
-			moving_start = true;
-
-		if (event.target.classList.contains("target"))
-			moving_target = true;
-
-		click_event(event);
-	});
-
-	document.querySelector("#my_table").addEventListener('mouseup', event =>
-	{
-		event.preventDefault();
-		clicking = false;
-		moving_start = false;
-		moving_target = false;
-	});
-
-	document.querySelector("#my_table").addEventListener('mouseover', event =>
-	{
-		click_event(event);
-	});
-
-	document.querySelector("#my_table").addEventListener('mouseleave', event =>
-	{
-		event.preventDefault();
-		clicking = false;
-		moving_start = false;
-		moving_target = false;
-	});
+    const table = document.querySelector("#my_table");
+    let last = null;
+    function resetPointer() {
+        clicking = moving_start = moving_target = false;
+        last = null;
+    }
+    table.addEventListener("pointerdown", event => {
+        if (!event.isPrimary || event.button !== 0 || !event.target.matches("td")) return;
+        table.setPointerCapture(event.pointerId);
+        clicking = true;
+        last = event.target;
+        moving_start = last.classList.contains("start");
+        moving_target = last.classList.contains("target");
+        click_event(event);
+    });
+    table.addEventListener("pointermove", event => {
+        if (!clicking || !event.isPrimary) return;
+        const cell = document.elementFromPoint(event.clientX, event.clientY);
+        if (!cell || !cell.matches("#my_table td") || last === cell) return;
+        last = cell;
+        click_event({target: cell, preventDefault: () => event.preventDefault()});
+    });
+    table.addEventListener("lostpointercapture", resetPointer);
+    table.addEventListener("pointercancel", resetPointer);
 }
