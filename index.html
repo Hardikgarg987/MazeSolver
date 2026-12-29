@@ -6,7 +6,7 @@
 		<meta property="og:image:height" content="1080" />
 
 		<meta charset="utf-8"/>
-		<meta name="viewport" content="width=device-width, initial-scale=.0">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta http-equiv="X-UA-Compatible" content="ie=edge">
 
 		<title>Maze solver</title>
@@ -35,7 +35,7 @@
 			<div class="choice" id="choice_1">
 				<span class="choice_label" id="choice_label_1">Maze solving algorithm</span>
 				<label class="select" for="slct_1">
-					<select id="slct_1" required="required">
+					<select aria-labelledby="choice_label_1" id="slct_1" required="required">
 						<option selected value="1">Breadth-First</option>
 						<option value="2">Bidirectional Breadth-First</option>
 						<option value="3">Greedy Best-First</option>
@@ -51,7 +51,7 @@
 			<div class="choice" id="choice_2">
 				<span class="choice_label" id="choice_label_2">Maze generation algorithm</span>
 				<label class="select" for="slct_2">
-					<select id="slct_2" required="required">
+					<select aria-labelledby="choice_label_2" id="slct_2" required="required">
 						<option hidden selected value="0">Custom</option>
 						<option value="1">Randomized Depth-First</option>
 						<option value="2">Kruskal's Algorithm</option>

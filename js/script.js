@@ -2,9 +2,16 @@
 
 function init_css_properties_before()
 {
-	document.querySelector("#menu").style.width = menu_width.toString(10) + "px";
-	document.querySelector("#visualizer").style.width = (window.innerWidth - menu_width).toString(10) + "px";
-	document.querySelector("#visualizer").style.left = menu_width.toString(10) + "px";
+    const compact = window.innerWidth < 760 || window.innerHeight < 485;
+    document.body.classList.toggle("compact", compact);
+    const panel = document.querySelector("#menu");
+    const board = document.querySelector("#visualizer");
+    panel.style.width = compact ? "100%" : menu_width + "px";
+    board.style.left = compact ? "0" : menu_width + "px";
+    board.style.top = compact ? panel.offsetHeight + "px" : "0";
+    board.style.right = "0";
+    board.style.bottom = "0";
+    board.style.height = "auto";
 }
 
 function init_css_properties_after()

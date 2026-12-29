@@ -32,3 +32,28 @@
 	z-index: 1000;
 	pointer-events: none;
 }
+
+#my_table { touch-action: none; user-select: none; }
+.compact #menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 8px;
+    padding: 10px;
+    box-sizing: border-box;
+    height: auto;
+    box-shadow: 0 2px 12px #15244720;
+}
+.compact #menu_title_div, .compact #menu br, .compact .select svg { display: none; }
+.compact #menu .choice, .compact #menu .choice_label, .compact #menu .select,
+.compact #menu #button_1, .compact #menu #button_2 {
+    position: static;
+    display: block;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    transform: none;
+    padding: 0;
+}
+.compact #menu .choice_label { font-size: 12px; white-space: normal; margin-bottom: 5px; }
+.compact #menu select { width: 100%; min-width: 0; font-size: 14px; padding: 6px; height: 40px; appearance: auto; }
+.compact .my_button { min-height: 42px; font-size: 16px; }
