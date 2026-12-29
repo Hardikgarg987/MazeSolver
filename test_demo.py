@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 
 def main():
     with sync_playwright() as tool:
-        browser = tool.chromium.launch()
+        browser = tool.chromium.launch(channel="chrome")
         for width in (320, 375, 768, 1280):
             page = browser.new_page(viewport={"width": width, "height": 800}, has_touch=True)
             errors = []
